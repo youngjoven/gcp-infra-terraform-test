@@ -1,0 +1,56 @@
+# Project Configuration
+project_id = "YOUR_PROJECT_ID"  # Replace with your actual GCP Project ID
+region     = "asia-northeast3"
+
+# Network Configuration
+network_name = "gke-vpc"
+
+subnets = {
+  subnet-a = {
+    name                = "gke-subnet-a"
+    ip_cidr_range       = "10.100.1.0/24"
+    pods_cidr_range     = "10.200.0.0/16"
+    services_cidr_range = "10.210.0.0/16"
+  }
+}
+
+primary_subnet_key = "subnet-a"
+
+# Internal IP ranges (VPC CIDR + Pods + Services)
+internal_ip_ranges = [
+  "10.100.0.0/16",   # VPC CIDR
+  "10.200.0.0/16",   # Pods
+  "10.210.0.0/16"    # Services
+]
+
+# Authorized networks (Replace with your actual IP)
+# Get your IP: curl ifconfig.me
+authorized_networks = [
+  "YOUR_IP_ADDRESS/32"  # Replace with your actual public IP
+]
+
+# GKE Cluster Configuration
+cluster_name               = "gke-cluster"
+gke_version                = "1.31"
+master_ipv4_cidr_block     = "172.16.0.0/28"
+release_channel            = "REGULAR"
+enable_network_policy      = false
+
+# Node Pool Configuration
+node_pool_name     = "primary-node-pool"
+machine_type       = "e2-medium"
+disk_size_gb       = 50
+disk_type          = "pd-balanced"
+initial_node_count = 1  # Per zone (2 zones = 2 nodes total)
+min_node_count     = 1  # Per zone
+max_node_count     = 1  # Per zone
+
+# IAM Configuration
+node_sa_name = "gke-node-sa"
+
+# Labels
+labels = {
+  environment = "production"
+  managed-by  = "terraform"
+  project     = "gke-infrastructure"
+}

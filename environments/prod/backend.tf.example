@@ -1,0 +1,6 @@
+terraform {
+  backend "gcs" {
+    bucket = "gke-terraform-state-YOUR_PROJECT_ID"  # Replace with your actual project ID
+    prefix = "terraform/state/prod"
+  }
+}
